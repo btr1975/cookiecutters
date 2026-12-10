@@ -1,7 +1,7 @@
 @ECHO OFF
 REM Makefile for project needs
 REM Author: Ben Trachtenberg
-REM Version: 2.0.1
+REM Version: 2.0.2
 REM
 
 SET option=%1
@@ -17,9 +17,9 @@ IF "%option%" == "all" (
     black tests/
     pylint {{cookiecutter.__library_name}}\
     mypy {{cookiecutter.__library_name}}\
-    complexipy
+    complexipy {{cookiecutter.__library_name}}\
     pytest --cov --cov-report=html -vvv
-    bandit -c pyproject.toml -r .
+    bandit -c pyproject.toml -r {{cookiecutter.__library_name}}\
     pip-audit -r requirements.txt
     GOTO END
 )
@@ -56,7 +56,7 @@ IF "%option%" == "check-vuln" (
 )
 
 IF "%option%" == "check-security" (
-    bandit -c pyproject.toml -r .
+    bandit -c pyproject.toml -r {{cookiecutter.__library_name}}\
     GOTO END
 )
 
@@ -66,7 +66,7 @@ IF "%option%" == "mypy" (
 )
 
 IF "%option%" == "complexipy" (
-    complexipy
+    complexipy {{cookiecutter.__library_name}}\
     GOTO END
 )
 
@@ -86,9 +86,9 @@ IF "%option%" == "all" (
     uv run black tests/
     uv run pylint {{cookiecutter.__library_name}}\
     uv run mypy {{cookiecutter.__library_name}}\
-    uv run complexipy
+    uv run complexipy {{cookiecutter.__library_name}}\
     uv run pytest --cov --cov-report=html -vvv
-    uv run bandit -c pyproject.toml -r .
+    uv run bandit -c pyproject.toml -r {{cookiecutter.__library_name}}\
     uv export --no-dev --no-emit-project --no-editable > requirements.txt
     uv export --no-emit-project --no-editable > requirements-dev.txt
     GOTO END
@@ -121,7 +121,7 @@ IF "%option%" == "format" (
 )
 
 IF "%option%" == "check-security" (
-    uv run bandit -c pyproject.toml -r .
+    uv run bandit -c pyproject.toml -r {{cookiecutter.__library_name}}\
     GOTO END
 )
 
@@ -131,7 +131,7 @@ IF "%option%" == "mypy" (
 )
 
 IF "%option%" == "complexipy" (
-    uv run complexipy
+    uv run complexipy {{cookiecutter.__library_name}}\
     GOTO END
 )
 
