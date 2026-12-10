@@ -1,6 +1,6 @@
 # Makefile for project needs
 # Author: Ben Trachtenberg
-# Version: 2.0.2
+# Version: 2.0.3
 #
 
 .PHONY: all info build build-container coverage format pylint pytest gh-pages build dev-run start-container \
@@ -53,13 +53,13 @@ check-vuln:
 	@pip-audit -r requirements.txt
 
 check-security:
-	@bandit -c pyproject.toml -r .
+	@bandit -c pyproject.toml -r {{cookiecutter.__app_name}}/
 
 mypy:
 	@mypy {{cookiecutter.__app_name}}/
 
 complexipy:
-	@complexipy
+	@complexipy {{cookiecutter.__app_name}}/
 
 {% if cookiecutter.app_documents_location == 'github-pages' %}
 gh-pages:
@@ -92,13 +92,13 @@ dev-run:
 	@uv run python -c "from {{cookiecutter.__app_name}} import cli;cli()" start -p 8080 -r
 
 check-security:
-	@uv run bandit -c pyproject.toml -r .
+	@uv run bandit -c pyproject.toml -r {{cookiecutter.__app_name}}/
 
 mypy:
 	@uv run mypy {{cookiecutter.__app_name}}/
 
 complexipy:
-	@uv run complexipy
+	@uv run complexipy {{cookiecutter.__app_name}}/
 
 pip-export:
 	@uv export --no-dev --no-emit-project --no-editable > requirements.txt

@@ -1,16 +1,23 @@
 [build-system]
+{% if cookiecutter.package_manager == 'pip' %}
 requires = [
     "setuptools>=67.6.0",
     "wheel>=0.40.0"
 ]
 build-backend = "setuptools.build_meta"
+{% elif cookiecutter.package_manager == 'uv' %}
+requires = [
+    "uv_build>=0.13.5",
+]
+build-backend = "uv_build"
+{% endif %}
 
 [project]
 name = "{{ cookiecutter.git_repo_name }}"
 {% if cookiecutter.package_manager == 'pip' %}
 dynamic = ["version", "readme", "dependencies"]
 {% elif cookiecutter.package_manager == 'uv' %}
-dynamic = ["readme"]
+readme = "README.md"
 version = "{{ cookiecutter.app_version }}"
 {% endif %}
 requires-python = ">={{ cookiecutter.minimum_python_version }}"
@@ -78,7 +85,7 @@ dev = [
     "myst-parser",
     "sphinx_rtd_theme",
     "sphinxcontrib-mermaid",
-    "httpx",
+    "httpx2",
     "bandit",
     "mypy",
     "complexipy",
@@ -93,6 +100,7 @@ Tracker = "{{ cookiecutter.git_url }}/issues"
 [project.scripts]
 {{ cookiecutter.git_repo_name }}-cli = "{{cookiecutter.__app_name}}:cli"
 
+{% if cookiecutter.package_manager == 'pip' %}
 [tool.setuptools.packages.find]
 include = [
     "{{cookiecutter.__app_name}}*",
@@ -107,9 +115,12 @@ zip-safe = false
 
 [tool.setuptools.dynamic]
 readme = {file = "README.md", content-type = "text/markdown"}
-{% if cookiecutter.package_manager == 'pip' %}
 version = {attr = "{{cookiecutter.__app_name}}.version.__version__"}
 dependencies = {file = "requirements.txt"}
+{% elif cookiecutter.package_manager == 'uv' %}
+[tool.uv.build-backend]
+module-root = ""
+module-name = "{{cookiecutter.__app_name}}"
 {% endif %}
 
 [tool.pytest.ini_options]
