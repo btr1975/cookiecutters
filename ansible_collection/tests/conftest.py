@@ -11,7 +11,7 @@ sys.path.append(base_path.as_posix())
 def simple_generation_pip() -> dict:
     options = {
         "email": "name@example.com",
-        "minimum_python_version": "3.10",
+        "minimum_python_version": "3.12",
         "package_manager": "pip",
         "include_example_inventory_plugins": "y",
         "include_example_action_plugins": "y",
@@ -24,7 +24,7 @@ def simple_generation_pip() -> dict:
 def simple_generation_uv() -> dict:
     options = {
         "email": "name@example.com",
-        "minimum_python_version": "3.10",
+        "minimum_python_version": "3.12",
         "package_manager": "uv",
         "include_example_inventory_plugins": "y",
         "include_example_action_plugins": "y",
@@ -177,7 +177,7 @@ def simple_generation_files_uv() -> List[str]:
 def generation_no_inventory_plugins_pip() -> dict:
     options = {
         "email": "name@example.com",
-        "minimum_python_version": "3.10",
+        "minimum_python_version": "3.12",
         "package_manager": "pip",
         "include_example_inventory_plugins": "n",
         "include_example_action_plugins": "y",
@@ -190,7 +190,7 @@ def generation_no_inventory_plugins_pip() -> dict:
 def generation_no_inventory_plugins_uv() -> dict:
     options = {
         "email": "name@example.com",
-        "minimum_python_version": "3.10",
+        "minimum_python_version": "3.12",
         "package_manager": "uv",
         "include_example_inventory_plugins": "n",
         "include_example_action_plugins": "y",
@@ -338,7 +338,7 @@ def generation_no_inventory_plugins_files_uv() -> List[str]:
 def generation_no_action_plugins_pip() -> dict:
     options = {
         "email": "name@example.com",
-        "minimum_python_version": "3.10",
+        "minimum_python_version": "3.12",
         "package_manager": "pip",
         "include_example_inventory_plugins": "y",
         "include_example_action_plugins": "n",
@@ -351,7 +351,7 @@ def generation_no_action_plugins_pip() -> dict:
 def generation_no_action_plugins_uv() -> dict:
     options = {
         "email": "name@example.com",
-        "minimum_python_version": "3.10",
+        "minimum_python_version": "3.12",
         "package_manager": "uv",
         "include_example_inventory_plugins": "y",
         "include_example_action_plugins": "n",
