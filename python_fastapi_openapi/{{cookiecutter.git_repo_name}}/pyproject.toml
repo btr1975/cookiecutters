@@ -1,16 +1,23 @@
 [build-system]
+{% if cookiecutter.package_manager == 'pip' %}
 requires = [
     "setuptools>=67.6.0",
     "wheel>=0.40.0"
 ]
 build-backend = "setuptools.build_meta"
+{% elif cookiecutter.package_manager == 'uv' %}
+requires = [
+    "uv_build>=0.13.5",
+]
+build-backend = "uv_build"
+{% endif %}
 
 [project]
 name = "{{ cookiecutter.git_repo_name }}"
 {% if cookiecutter.package_manager == 'pip' %}
 dynamic = ["version", "readme", "dependencies"]
 {% elif cookiecutter.package_manager == 'uv' %}
-dynamic = ["readme"]
+readme = "README.md"
 version = "{{ cookiecutter.app_version }}"
 {% endif %}
 requires-python = ">={{ cookiecutter.minimum_python_version }}"
@@ -38,11 +45,6 @@ classifiers = [
     "Operating System :: Microsoft :: Windows",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    {% if cookiecutter.minimum_python_version == '3.10' %}"Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",{% endif -%}
     {% if cookiecutter.minimum_python_version == '3.11' %}"Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -61,6 +63,7 @@ dependencies = [
     "fastapi",
     "pydantic",
     "uvicorn",
+    {% if cookiecutter.include_webpages == 'y' %}"jinja2",{% endif %}
     {% if cookiecutter.use_niquests == 'y' %}"niquests",{% endif %}
     {% if cookiecutter.use_niquests == 'y' %}"urllib3>=2.7.0",{% endif %}
     {% if cookiecutter.use_cryptography == 'y' %}"cryptography",{% endif %}
@@ -77,7 +80,7 @@ dev = [
     "myst-parser",
     "sphinx_rtd_theme",
     "sphinxcontrib-mermaid",
-    "httpx",
+    "httpx2",
     "bandit",
     "mypy",
     "complexipy",
@@ -92,6 +95,7 @@ Tracker = "{{ cookiecutter.git_url }}/issues"
 [project.scripts]
 {{ cookiecutter.git_repo_name }}-cli = "{{cookiecutter.__app_name}}:cli"
 
+{% if cookiecutter.package_manager == 'pip' %}
 [tool.setuptools.packages.find]
 include = [
     "{{cookiecutter.__app_name}}*",
@@ -99,16 +103,19 @@ include = [
 
 # Add or remove file extensions to include the data
 [tool.setuptools.package-data]
-"*" = ["*.txt", "*.rst"]
+"*" = ["*.md", "*.jinja2"]
 
 [tool.setuptools]
 zip-safe = false
 
 [tool.setuptools.dynamic]
 readme = {file = "README.md", content-type = "text/markdown"}
-{% if cookiecutter.package_manager == 'pip' %}
 version = {attr = "{{cookiecutter.__app_name}}.version.__version__"}
 dependencies = {file = "requirements.txt"}
+{% elif cookiecutter.package_manager == 'uv' %}
+[tool.uv.build-backend]
+module-root = ""
+module-name = "{{cookiecutter.__app_name}}"
 {% endif %}
 
 [tool.pytest.ini_options]

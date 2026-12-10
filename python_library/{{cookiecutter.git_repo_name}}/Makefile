@@ -1,6 +1,6 @@
 # Makefile for project needs
 # Author: Ben Trachtenberg
-# Version: 2.0.2
+# Version: 2.0.3
 #
 
 .PHONY: all info build build-container coverage format pylint pytest start-container stop-container remove-container \
@@ -48,13 +48,13 @@ check-vuln:
 	@pip-audit -r requirements.txt
 
 check-security:
-	@bandit -c pyproject.toml -r .
+	@bandit -c pyproject.toml -r {{cookiecutter.__library_name}}/
 
 mypy:
 	@mypy {{cookiecutter.__library_name}}/
 
 complexipy:
-	@complexipy
+	@complexipy {{cookiecutter.__library_name}}/
 
 {% if cookiecutter.library_documents_location == 'github-pages' %}
 gh-pages:
@@ -84,13 +84,13 @@ pytest:
 	@uv run pytest --cov -vvv
 
 check-security:
-	@uv run bandit -c pyproject.toml -r .
+	@uv run bandit -c pyproject.toml -r {{cookiecutter.__library_name}}/
 
 mypy:
 	@uv run mypy {{cookiecutter.__library_name}}/
 
 complexipy:
-	@uv run complexipy
+	@uv run complexipy {{cookiecutter.__library_name}}/
 
 pip-export:
 	@uv export --no-dev --no-emit-project --no-editable > requirements.txt
