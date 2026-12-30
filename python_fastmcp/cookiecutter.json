@@ -46,7 +46,7 @@
         "https"
     ],
     "__template_repo": "https://github.com/btr1975/cookiecutters",
-    "__template_version": "1.0.1",
+    "__template_version": "1.0.2",
     "_new_lines": "\n",
     "_copy_without_render": [
         "{{cookiecutter.__app_name}}/templates",

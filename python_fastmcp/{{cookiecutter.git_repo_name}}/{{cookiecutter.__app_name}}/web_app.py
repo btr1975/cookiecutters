@@ -18,6 +18,10 @@ skills_directory = Path(__file__).parent.joinpath("skills").resolve()
 skills_directory_provider = SkillsDirectoryProvider(roots=skills_directory)
 {% endif %}
 
+from {{cookiecutter.__app_name}}.routers.prompts.prompts import router as prompts_router
+from {{cookiecutter.__app_name}}.routers.reources.reources import router as reources_router
+from {{cookiecutter.__app_name}}.routers.tools.tools import router as tools_router
+
 {% if cookiecutter.package_manager == 'pip' %}
 {% if cookiecutter.serve_skills == 'y' %}
 mcp = FastMCP(
@@ -45,3 +49,8 @@ mcp = FastMCP(
 )
 {% endif %}
 {% endif %}
+
+mcp.mount(server=prompts_router, namespace=None)
+mcp.mount(server=reources_router, namespace=None)
+mcp.mount(server=tools_router, namespace=None)
+web_app = mcp.http_app(path="/mcp")

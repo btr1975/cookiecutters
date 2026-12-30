@@ -136,3 +136,7 @@ dmypy.json
 
 # allow build folger in go template
 !go/{{cookiecutter.git_repo_name}}/build
+
+# No pip reqs
+requirements.txt
+requirements-dev.txt
